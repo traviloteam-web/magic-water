@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Water - لوحات ديكور مائية RGB</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050810;
+    --deep: #080d1a;
+    --card-bg: #0d1428;
+    --aqua: #4DFFC3;
+    --blue: #00CFFF;
+    --purple: #7B2FFF;
+    --white: #F0F8FF;
+    --muted: #8899BB;
+    --border: rgba(77,255,195,0.15);
+    --glow-aqua: rgba(77,255,195,0.3);
+    --glow-blue: rgba(0,207,255,0.3);
+    --glow-purple: rgba(123,47,255,0.3);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Tajawal', 'Rajdhani', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  body.en { direction: ltr; font-family: 'Rajdhani', 'Tajawal', sans-serif; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(5,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo img { height: 52px; }
+
+  .nav-links { display:flex; gap:2rem; align-items:center; }
+  .nav-links a {
+    color: var(--muted); text-decoration:none;
+    font-size:1rem; font-weight:500; letter-spacing:0.05em;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--aqua); }
+
+  .lang-toggle {
+    display: flex; gap:0.5rem;
+  }
+  .lang-btn {
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer; font-size:0.85rem;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+  .lang-btn.active {
+    background: var(--aqua);
+    color: var(--black);
+    border-color: var(--aqua);
+    font-weight:700;
+  }
+
+  /* ─── PAGES ─── */
+  .page { display:none; }
+  .page.active { display:block; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(77,255,195,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 50% at 20% 80%, rgba(123,47,255,0.1) 0%, transparent 60%),
+                radial-gradient(ellipse 30% 40% at 80% 20%, rgba(0,207,255,0.08) 0%, transparent 60%);
+  }
+
+  .water-anim {
+    position:absolute; right:5%;
+    width: 520px; height:520px;
+    opacity:0.9;
+  }
+
+  body.en .water-anim { right: auto; left: 5%; }
+
+  .hero-content { position:relative; z-index:2; max-width:600px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items:center; gap:0.5rem;
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(77,255,195,0.4);
+    border-radius: 30px;
+    font-size: 0.8rem; letter-spacing:0.15em;
+    color: var(--aqua);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .eyebrow-dot {
+    width:6px; height:6px; border-radius:50%;
+    background: var(--aqua);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.4; transform:scale(0.6); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, var(--aqua) 0%, var(--blue) 50%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shift 4s ease infinite alternate;
+  }
+  @keyframes shift {
+    0%{ filter: hue-rotate(0deg); }
+    100%{ filter: hue-rotate(40deg); }
+  }
+
+  .hero p {
+    font-size: 1.15rem; color: var(--muted);
+    line-height: 1.8; margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+
+  .btn-primary {
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(135deg, var(--aqua), var(--blue));
+    color: var(--black); font-weight:700;
+    border:none; border-radius:8px; cursor:pointer;
+    font-size:1rem; font-family:inherit;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 0 30px rgba(77,255,195,0.3);
+    letter-spacing:0.03em;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(77,255,195,0.5);
+  }
+
+  .btn-outline {
+    padding: 0.9rem 2.2rem;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius:8px; cursor:pointer;
+    font-size:1rem; font-family:inherit;
+    transition: all 0.3s;
+    letter-spacing:0.03em;
+  }
+  .btn-outline:hover {
+    border-color: var(--aqua);
+    color: var(--aqua);
+  }
+
+  /* ─── PANEL DEMO SVG ─── */
+  .panel-wrap {
+    position: relative;
+    width: 520px; height: 520px;
+    flex-shrink:0;
+  }
+
+  /* ─── FEATURES ─── */
+  .features {
+    padding: 6rem 3rem;
+    background: var(--deep);
+  }
+
+  .section-header {
+    text-align:center; margin-bottom:4rem;
+  }
+  .section-header h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight:700; margin-bottom:0.75rem;
+  }
+  .section-header p { color: var(--muted); font-size:1.05rem; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap: 1.5rem; max-width:1100px; margin:0 auto;
+  }
+
+  .feat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius:16px;
+    padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .feat-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--aqua);
+    box-shadow: 0 0 40px rgba(77,255,195,0.12);
+  }
+
+  .feat-icon {
+    width:52px; height:52px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:1.25rem; font-size:1.5rem;
+  }
+  .feat-icon.aqua { background: rgba(77,255,195,0.12); }
+  .feat-icon.blue { background: rgba(0,207,255,0.12); }
+  .feat-icon.purple { background: rgba(123,47,255,0.12); }
+
+  .feat-card h3 { font-size:1.15rem; font-weight:700; margin-bottom:0.6rem; }
+  .feat-card p { color: var(--muted); font-size:0.95rem; line-height:1.7; }
+
+  /* ─── HOW IT WORKS ─── */
+  .how {
+    padding: 6rem 3rem;
+    max-width: 1100px; margin:0 auto;
+  }
+
+  .steps {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap:2rem; margin-top:3rem;
+  }
+
+  .step {
+    text-align:center;
+    padding: 2rem 1.5rem;
+  }
+  .step-num {
+    width:52px; height:52px; border-radius:50%;
+    background: linear-gradient(135deg, var(--aqua), var(--purple));
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem; font-weight:900; color: var(--black);
+    margin:0 auto 1.25rem;
+    box-shadow: 0 0 30px rgba(77,255,195,0.3);
+  }
+  .step h3 { font-size:1.05rem; font-weight:700; margin-bottom:0.5rem; }
+  .step p { color: var(--muted); font-size:0.9rem; line-height:1.7; }
+
+  /* ─── GALLERY ─── */
+  .gallery {
+    padding: 5rem 3rem;
+    background: var(--deep);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap:1.5rem; max-width:1100px; margin:2.5rem auto 0;
+  }
+
+  .gallery-item {
+    border-radius:16px; overflow:hidden;
+    border: 1px solid var(--border);
+    position:relative; aspect-ratio:4/3;
+    cursor:pointer;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .gallery-item:hover {
+    transform: scale(1.02);
+    border-color: var(--blue);
+  }
+  .gallery-item svg { width:100%; height:100%; display:block; }
+
+  /* ─── ORDER PAGE ─── */
+  .order-page {
+    min-height: 100vh;
+    padding: 7rem 3rem 4rem;
+    max-width:1000px; margin:0 auto;
+  }
+
+  .order-page h1 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight:900; margin-bottom:0.5rem;
+  }
+  .order-page > p {
+    color: var(--muted); margin-bottom: 3rem; font-size:1.05rem;
+  }
+
+  .order-grid {
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2.5rem; align-items:start;
+  }
+
+  @media(max-width:800px) {
+    .order-grid { grid-template-columns:1fr; }
+    .water-anim { display:none; }
+    nav { padding:1rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .features, .how, .gallery, .order-page { padding-left:1.5rem; padding-right:1.5rem; }
+  }
+
+  .order-form {
+    background: var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:2.5rem;
+  }
+
+  .form-group { margin-bottom:1.5rem; }
+  .form-group label {
+    display:block; font-size:0.85rem;
+    color: var(--aqua); letter-spacing:0.08em;
+    margin-bottom:0.5rem; font-weight:600;
+    text-transform: uppercase;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width:100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius:10px;
+    color: var(--white);
+    padding: 0.8rem 1.1rem;
+    font-size:0.95rem;
+    font-family: inherit;
+    outline:none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    direction: inherit;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--aqua);
+    box-shadow: 0 0 0 3px rgba(77,255,195,0.15);
+  }
+  .form-group select option { background: var(--deep); }
+  .form-group textarea { resize:vertical; min-height:100px; }
+
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+  .size-options { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; }
+  .size-option {
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius:10px; cursor:pointer;
+    text-align:center; transition:all 0.3s;
+    background: transparent;
+    color: var(--white); font-family:inherit;
+  }
+  .size-option:hover { border-color: rgba(77,255,195,0.4); }
+  .size-option.selected {
+    border-color: var(--aqua);
+    background: rgba(77,255,195,0.1);
+    color: var(--aqua);
+  }
+  .size-option .size-label { font-size:1.1rem; font-weight:700; display:block; }
+  .size-option .size-sub { font-size:0.75rem; color: var(--muted); }
+
+  .color-options { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem; }
+  .color-chip {
+    width:36px; height:36px; border-radius:50%;
+    cursor:pointer; border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+    position:relative;
+  }
+  .color-chip:hover { transform:scale(1.15); }
+  .color-chip.selected { border-color: var(--white); }
+  .color-chip::after {
+    content:'✓'; position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; color:#fff; opacity:0;
+  }
+  .color-chip.selected::after { opacity:1; }
+
+  .qty-ctrl {
+    display:flex; align-items:center; gap:1rem;
+  }
+  .qty-btn {
+    width:36px; height:36px; border-radius:8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background:transparent; color:var(--white);
+    font-size:1.3rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: all 0.2s;
+  }
+  .qty-btn:hover { border-color: var(--aqua); color: var(--aqua); }
+  .qty-val { font-size:1.3rem; font-weight:700; min-width:30px; text-align:center; }
+
+  .order-summary {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius:20px;
+    padding:2rem;
+    position:sticky; top:6rem;
+  }
+
+  .order-summary h3 {
+    font-size:1.1rem; font-weight:700; margin-bottom:1.5rem;
+    color: var(--aqua); letter-spacing:0.05em;
+  }
+
+  .summary-row {
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size:0.9rem;
+  }
+  .summary-row:last-child { border:none; }
+  .summary-row .label { color: var(--muted); }
+  .summary-row .value { font-weight:600; }
+  .summary-row.total .label { color: var(--white); font-weight:700; font-size:1rem; }
+  .summary-row.total .value {
+    color: var(--aqua); font-size:1.3rem; font-weight:900;
+  }
+
+  .panel-preview {
+    margin: 1.5rem 0;
+    border-radius:12px; overflow:hidden;
+    border: 1px solid var(--border);
+  }
+
+  .submit-btn {
+    width:100%; padding:1.1rem;
+    background: linear-gradient(135deg, var(--aqua), var(--blue));
+    color: var(--black); font-weight:800;
+    border:none; border-radius:12px; cursor:pointer;
+    font-size:1.1rem; font-family:inherit;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 0 30px rgba(77,255,195,0.3);
+    letter-spacing:0.05em; margin-top:1.5rem;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(77,255,195,0.5);
+  }
+
+  /* Success toast */
+  .toast {
+    position:fixed; bottom:2rem;
+    left:50%; transform:translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, var(--aqua), var(--blue));
+    color: var(--black); font-weight:700;
+    padding:1rem 2.5rem; border-radius:50px;
+    font-size:1rem; z-index:1000;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 8px 40px rgba(77,255,195,0.4);
+    white-space:nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 3rem;
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    text-align:center;
+    color: var(--muted); font-size:0.85rem;
+  }
+  footer img { height:36px; margin-bottom:1rem; opacity:0.7; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiB2aWV3Qm94PSIwIDAgMjAwIDYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI4IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNERGRkMzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwQ0ZGRiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHBhdGggZD0iTTMwIDggQzM4IDggNDIgMTQgNDIgMjIgQzQyIDI4IDM4IDMyIDMzIDM0IEMzNiAzNiAzOCA0MCAzOCA0NiBDMzggNTAgMzYgNTIgMzMgNTIiIGZpbGw9InVybCgjZykiIG9wYWNpdHk9IjAuOCIvPgogIDxwYXRoIGQ9Ik0zMCA4IEMyMiA4IDE4IDE0IDE4IDIyIEMxOCAyOCAyMiAzMiAyNyAzNCBDMjQgMzYgMjIgNDAgMjIgNDYgQzIyIDUwIDI0IDUyIDI3IDUyIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjE2IiByPSIzIiBmaWxsPSJ3aGl0ZSIvPgogIDx0ZXh0IHg9IjY4IiB5PSIyNCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSJ3aGl0ZSIgbGV0dGVyLXNwYWNpbmc9IjIiPk1BR0lDPC90ZXh0PgogIDx0ZXh0IHg9IjY2IiB5PSI0NiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2cpIiBsZXR0ZXItc3BhY2luZz0iMiI+V0FURVI8L3RleHQ+Cjwvc3ZnPg==" alt="Magic Water Logo">
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active" data-page="product" id="nav-product">
+      <span class="ar">المنتج</span><span class="en" style="display:none">Product</span>
+    </a>
+    <a href="#" data-page="order" id="nav-order">
+      <span class="ar">اطلب الآن</span><span class="en" style="display:none">Order Now</span>
+    </a>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('ar')">عربي</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- ════════════ PRODUCT PAGE ════════════ -->
+<div class="page active" id="page-product">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span class="ar">ديكور ذكي بتقنية RGB</span>
+        <span class="en" style="display:none">Smart RGB Décor Technology</span>
+      </div>
+      <h1 class="ar">
+        لوحة ديكور<br>
+        <span class="gradient-text">تنبض بالحياة</span><br>
+        عند لمس الماء
+      </h1>
+      <h1 class="en" style="display:none">
+        A Décor Panel<br>
+        <span class="gradient-text">That Comes Alive</span><br>
+        With Every Touch of Water
+      </h1>
+      <p class="ar">اكتشف سحر الإضاءة RGB التفاعلية — لوحة فنية فريدة تستجيب لقطرات الماء بأضواء ملونة تتراقص، تُحوّل مساحتك إلى تجربة حسية لا تُنسى.</p>
+      <p class="en" style="display:none">Experience interactive RGB lighting magic — a unique art panel that responds to water droplets with dancing colored lights, transforming your space into an unforgettable sensory experience.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('order')">
+          <span class="ar">اطلب الآن</span>
+          <span class="en" style="display:none">Order Now</span>
+        </button>
+        <button class="btn-outline" onclick="document.querySelector('.features').scrollIntoView({behavior:'smooth'})">
+          <span class="ar">تعرف أكثر</span>
+          <span class="en" style="display:none">Learn More</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Animated panel illustration -->
+    <div class="water-anim">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow1">
+            <feGaussianBlur stdDeviation="8" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow2">
+            <feGaussianBlur stdDeviation="15" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0d1428"/>
+            <stop offset="100%" stop-color="#080d1a"/>
+          </linearGradient>
+          <linearGradient id="rgbGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#4DFFC3">
+              <animate attributeName="stop-color" values="#4DFFC3;#00CFFF;#7B2FFF;#4DFFC3" dur="4s" repeatCount="indefinite"/>
+            </stop>
+            <stop offset="50%" stop-color="#00CFFF">
+              <animate attributeName="stop-color" values="#00CFFF;#7B2FFF;#4DFFC3;#00CFFF" dur="4s" repeatCount="indefinite"/>
+            </stop>
+            <stop offset="100%" stop-color="#7B2FFF">
+              <animate attributeName="stop-color" values="#7B2FFF;#4DFFC3;#00CFFF;#7B2FFF" dur="4s" repeatCount="indefinite"/>
+            </stop>
+          </linearGradient>
+        </defs>
+
+        <!-- Panel frame -->
+        <rect x="80" y="60" width="340" height="380" rx="20" fill="url(#panelGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+        <!-- Logo circle in center -->
+        <circle cx="250" cy="250" r="120" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+        <!-- Rotating swirl paths -->
+        <g filter="url(#glow1)">
+          <path d="M250,130 C310,130 360,175 360,250 C360,315 315,355 260,360 C290,340 310,305 310,250 C310,195 280,165 250,165 C230,165 215,175 210,200 C195,170 205,130 250,130 Z"
+            fill="none" stroke="url(#rgbGrad)" stroke-width="3" opacity="0.9">
+            <animateTransform attributeName="transform" type="rotate" from="0 250 250" to="360 250 250" dur="12s" repeatCount="indefinite"/>
+          </path>
+          <path d="M250,370 C190,370 140,325 140,250 C140,185 185,145 240,140 C210,160 190,195 190,250 C190,305 220,335 250,335 C270,335 285,325 290,300 C305,330 295,370 250,370 Z"
+            fill="none" stroke="url(#rgbGrad)" stroke-width="3" opacity="0.7">
+            <animateTransform attributeName="transform" type="rotate" from="0 250 250" to="-360 250 250" dur="12s" repeatCount="indefinite"/>
+          </path>
+        </g>
+
+        <!-- Water droplets -->
+        <g filter="url(#glow2)">
+          <ellipse cx="250" cy="150" rx="8" ry="12" fill="#4DFFC3" opacity="0">
+            <animate attributeName="cy" values="150;300;150" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;0.9;0" dur="3s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="200" cy="120" rx="6" ry="9" fill="#00CFFF" opacity="0">
+            <animate attributeName="cy" values="120;310;120" dur="3.7s" repeatCount="indefinite" begin="1s"/>
+            <animate attributeName="opacity" values="0;0.8;0" dur="3.7s" repeatCount="indefinite" begin="1s"/>
+          </ellipse>
+          <ellipse cx="300" cy="140" rx="7" ry="10" fill="#7B2FFF" opacity="0">
+            <animate attributeName="cy" values="140;320;140" dur="4.2s" repeatCount="indefinite" begin="2s"/>
+            <animate attributeName="opacity" values="0;0.85;0" dur="4.2s" repeatCount="indefinite" begin="2s"/>
+          </ellipse>
+        </g>
+
+        <!-- RGB ripples on touch -->
+        <circle cx="250" cy="250" r="20" fill="none" stroke="#4DFFC3" stroke-width="2" opacity="0">
+          <animate attributeName="r" values="20;80;20" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="250" cy="250" r="30" fill="none" stroke="#00CFFF" stroke-width="1.5" opacity="0">
+          <animate attributeName="r" values="30;100;30" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+          <animate attributeName="opacity" values="0.6;0;0.6" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+        </circle>
+
+        <!-- Center figure -->
+        <circle cx="250" cy="205" r="12" fill="white" opacity="0.9"/>
+        <path d="M238,240 C238,225 262,225 262,240 L270,290 C270,300 230,300 230,290 Z" fill="white" opacity="0.9"/>
+
+        <!-- RGB LED strip at bottom -->
+        <rect x="100" y="415" width="300" height="8" rx="4" fill="url(#rgbGrad)" filter="url(#glow2)" opacity="0.8"/>
+
+        <!-- Corner LEDs -->
+        <circle cx="105" cy="80" r="4" fill="#4DFFC3" filter="url(#glow1)">
+          <animate attributeName="fill" values="#4DFFC3;#00CFFF;#7B2FFF;#4DFFC3" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="395" cy="80" r="4" fill="#00CFFF" filter="url(#glow1)">
+          <animate attributeName="fill" values="#00CFFF;#7B2FFF;#4DFFC3;#00CFFF" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="105" cy="420" r="4" fill="#7B2FFF" filter="url(#glow1)">
+          <animate attributeName="fill" values="#7B2FFF;#4DFFC3;#00CFFF;#7B2FFF" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="395" cy="420" r="4" fill="#4DFFC3" filter="url(#glow1)">
+          <animate attributeName="fill" values="#4DFFC3;#7B2FFF;#00CFFF;#4DFFC3" dur="4s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="section-header">
+      <h2>
+        <span class="ar">لماذا Magic Water؟</span>
+        <span class="en" style="display:none">Why Magic Water?</span>
+      </h2>
+      <p>
+        <span class="ar">تقنية مبتكرة تجمع بين الفن والتفاعلية</span>
+        <span class="en" style="display:none">Innovative tech merging art with interactivity</span>
+      </p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon aqua">💧</div>
+        <h3><span class="ar">استجابة لمسية بالماء</span><span class="en" style="display:none">Water-Touch Response</span></h3>
+        <p><span class="ar">حساسات متطورة تكتشف قطرات الماء فور ملامستها وتُطلق تأثيرات إضاءة RGB مذهلة في الحال.</span><span class="en" style="display:none">Advanced sensors instantly detect water droplets and trigger stunning RGB lighting effects in real time.</span></p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon blue">🌈</div>
+        <h3><span class="ar">16 مليون لون RGB</span><span class="en" style="display:none">16 Million RGB Colors</span></h3>
+        <p><span class="ar">إضاءة LED عالية الجودة بطيف ألوان لا نهائي، قابلة للتحكم والتخصيص لتناسب أي مزاج أو ديكور.</span><span class="en" style="display:none">High-quality LED lighting with an infinite color spectrum, fully controllable to match any mood or décor.</span></p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon purple">🎨</div>
+        <h3><span class="ar">تصميم فني راقٍ</span><span class="en" style="display:none">Premium Artistic Design</span></h3>
+        <p><span class="ar">لوحة مصنوعة يدوياً بمواد فاخرة ومتينة، تصلح لغرف النوم والمعيشة والمكاتب والمطاعم.</span><span class="en" style="display:none">Handcrafted with premium durable materials, perfect for bedrooms, living rooms, offices, and restaurants.</span></p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon aqua">📱</div>
+        <h3><span class="ar">تحكم بالتطبيق</span><span class="en" style="display:none">App Control</span></h3>
+        <p><span class="ar">تحكم كامل في الألوان والتأثيرات وأوضاع الإضاءة من خلال تطبيق ذكي متوافق مع iOS و Android.</span><span class="en" style="display:none">Full control over colors, effects, and lighting modes through a smart app compatible with iOS and Android.</span></p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon blue">⚡</div>
+        <h3><span class="ar">آمن وموفر للطاقة</span><span class="en" style="display:none">Safe & Energy Efficient</span></h3>
+        <p><span class="ar">تصميم آمن تماماً للاستخدام مع الماء، مع استهلاك طاقة منخفض جداً يصل إلى 12 واط فقط.</span><span class="en" style="display:none">Completely safe design for water use, with ultra-low power consumption of just 12 watts.</span></p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon purple">🏠</div>
+        <h3><span class="ar">تركيب سهل وسريع</span><span class="en" style="display:none">Easy & Fast Installation</span></h3>
+        <p><span class="ar">يُثبَّت على أي جدار خلال دقائق بدون أعمال كهربائية معقدة، يشمل جميع أدوات التركيب.</span><span class="en" style="display:none">Mounts on any wall in minutes without complex electrical work, includes all installation tools.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="section-header">
+      <h2>
+        <span class="ar">كيف يعمل؟</span>
+        <span class="en" style="display:none">How Does It Work?</span>
+      </h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">١</div>
+        <h3><span class="ar">علّق اللوحة</span><span class="en" style="display:none">Hang the Panel</span></h3>
+        <p><span class="ar">ثبّت اللوحة على الجدار بالحوامل المرفقة في أي مكان تختاره</span><span class="en" style="display:none">Mount the panel on the wall using the included brackets anywhere you choose</span></p>
+      </div>
+      <div class="step">
+        <div class="step-num">٢</div>
+        <h3><span class="ar">وصّل الطاقة</span><span class="en" style="display:none">Connect Power</span></h3>
+        <p><span class="ar">صِل الكابل بأقرب مقبس كهربائي أو استخدم بطارية USB-C</span><span class="en" style="display:none">Plug into the nearest outlet or use a USB-C power bank</span></p>
+      </div>
+      <div class="step">
+        <div class="step-num">٣</div>
+        <h3><span class="ar">أضف الماء</span><span class="en" style="display:none">Add Water</span></h3>
+        <p><span class="ar">ارشّ قطرات الماء أو ضع يدك المبللة على اللوحة والسحر يبدأ!</span><span class="en" style="display:none">Spray water droplets or place your wet hand on the panel and the magic begins!</span></p>
+      </div>
+      <div class="step">
+        <div class="step-num">٤</div>
+        <h3><span class="ar">استمتع بالتجربة</span><span class="en" style="display:none">Enjoy the Experience</span></h3>
+        <p><span class="ar">شاهد ألوان RGB تنفجر بحيوية في كل نقطة يلمسها الماء بتأثيرات آسرة</span><span class="en" style="display:none">Watch RGB colors burst to life at every point water touches with captivating effects</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY (SVG mockups) -->
+  <section class="gallery">
+    <div class="section-header">
+      <h2>
+        <span class="ar">معرض الأعمال</span>
+        <span class="en" style="display:none">Gallery</span>
+      </h2>
+      <p>
+        <span class="ar">شاهد اللوحة في بيئات مختلفة</span>
+        <span class="en" style="display:none">See the panel in different environments</span>
+      </p>
+    </div>
+    <div class="gallery-grid">
+      <!-- Panel 1: Aqua mode -->
+      <div class="gallery-item">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="#0a0f1e"/>
+          <rect x="50" y="30" width="300" height="240" rx="12" fill="#0d1428" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <defs>
+            <filter id="g1"><feGaussianBlur stdDeviation="12"/></filter>
+            <filter id="g2"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <circle cx="200" cy="150" r="80" fill="#4DFFC3" opacity="0.12" filter="url(#g1)"/>
+          <circle cx="200" cy="140" r="16" fill="#4DFFC3" opacity="0.8" filter="url(#g2)"/>
+          <circle cx="200" cy="140" r="50" fill="none" stroke="#4DFFC3" stroke-width="2" opacity="0.5"/>
+          <circle cx="200" cy="140" r="70" fill="none" stroke="#00CFFF" stroke-width="1" opacity="0.3"/>
+          <circle cx="200" cy="140" r="90" fill="none" stroke="#4DFFC3" stroke-width="0.5" opacity="0.2"/>
+          <text x="200" y="265" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Arial">Aqua Mode</text>
+        </svg>
+      </div>
+      <!-- Panel 2: Purple mode -->
+      <div class="gallery-item">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="#080512"/>
+          <rect x="50" y="30" width="300" height="240" rx="12" fill="#0f0a1e" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <defs>
+            <filter id="gp"><feGaussianBlur stdDeviation="12"/></filter>
+          </defs>
+          <circle cx="170" cy="130" r="60" fill="#7B2FFF" opacity="0.2" filter="url(#gp)"/>
+          <circle cx="240" cy="170" r="50" fill="#FF2FBB" opacity="0.15" filter="url(#gp)"/>
+          <circle cx="170" cy="130" r="12" fill="#7B2FFF" opacity="0.9"/>
+          <circle cx="240" cy="170" r="10" fill="#FF2FBB" opacity="0.9"/>
+          <line x1="170" y1="130" x2="240" y2="170" stroke="rgba(123,47,255,0.4)" stroke-width="2"/>
+          <circle cx="170" cy="130" r="40" fill="none" stroke="#7B2FFF" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="240" cy="170" r="35" fill="none" stroke="#FF2FBB" stroke-width="1" opacity="0.4"/>
+          <text x="200" y="265" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Arial">Purple Rain Mode</text>
+        </svg>
+      </div>
+      <!-- Panel 3: Rainbow mode -->
+      <div class="gallery-item">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="#050810"/>
+          <rect x="50" y="30" width="300" height="240" rx="12" fill="#0d1428" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <defs>
+            <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4DFFC3"/>
+              <stop offset="33%" stop-color="#00CFFF"/>
+              <stop offset="66%" stop-color="#7B2FFF"/>
+              <stop offset="100%" stop-color="#FF2FBB"/>
+            </linearGradient>
+            <filter id="grb"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+          <ellipse cx="200" cy="150" rx="120" ry="80" fill="url(#rb)" opacity="0.15" filter="url(#grb)"/>
+          <path d="M100,200 Q150,100 200,150 Q250,200 300,100" fill="none" stroke="url(#rb)" stroke-width="3" opacity="0.8"/>
+          <circle cx="200" cy="150" r="8" fill="white" opacity="0.9"/>
+          <circle cx="150" cy="165" r="5" fill="#4DFFC3" opacity="0.8"/>
+          <circle cx="260" cy="130" r="5" fill="#7B2FFF" opacity="0.8"/>
+          <text x="200" y="265" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="11" font-family="Arial">Rainbow Mode</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ════════════ ORDER PAGE ════════════ -->
+<div class="page" id="page-order">
+  <div class="order-page">
+    <h1>
+      <span class="ar">اطلب لوحتك الآن</span>
+      <span class="en" style="display:none">Order Your Panel Now</span>
+    </h1>
+    <p>
+      <span class="ar">تسليم خلال ٣-٥ أيام عمل داخل مصر • ضمان سنة كاملة</span>
+      <span class="en" style="display:none">Delivery within 3-5 business days in Egypt • 1 Year Warranty</span>
+    </p>
+
+    <div class="order-grid">
+      <!-- FORM -->
+      <div class="order-form">
+        <div class="form-group">
+          <label><span class="ar">الاسم الكامل</span><span class="en" style="display:none">Full Name</span></label>
+          <input type="text" id="f-name" placeholder="محمد أحمد / Mohamed Ahmed">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><span class="ar">رقم الهاتف</span><span class="en" style="display:none">Phone Number</span></label>
+            <input type="tel" id="f-phone" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label><span class="ar">البريد الإلكتروني</span><span class="en" style="display:none">Email</span></label>
+            <input type="email" id="f-email" placeholder="email@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label><span class="ar">المحافظة</span><span class="en" style="display:none">Governorate</span></label>
+          <select id="f-gov">
+            <option value=""><span class="ar">اختر المحافظة</span></option>
+            <option>القاهرة / Cairo</option>
+            <option>الجيزة / Giza</option>
+            <option>الإسكندرية / Alexandria</option>
+            <option>الإسماعيلية / Ismailia</option>
+            <option>بورسعيد / Port Said</option>
+            <option>السويس / Suez</option>
+            <option>المنصورة / Mansoura</option>
+            <option>أخرى / Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><span class="ar">العنوان بالتفصيل</span><span class="en" style="display:none">Detailed Address</span></label>
+          <textarea id="f-addr" placeholder="...الشارع، المبنى، الطابق"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label><span class="ar">المقاس</span><span class="en" style="display:none">Size</span></label>
+          <div class="size-options">
+            <button class="size-option selected" onclick="selectSize(this,60,2199)">
+              <span class="size-label">60×60 cm</span>
+              <span class="size-sub">700 EGP</span>
+            </button>
+            <button class="size-option" onclick="selectSize(this,80,2899)">
+              <span class="size-label">80×80 cm</span>
+              <span class="size-sub">2,899 EGP</span>
+            </button>
+            <button class="size-option" onclick="selectSize(this,100,3799)">
+              <span class="size-label">100×100 cm</span>
+              <span class="size-sub">3,799 EGP</span>
+            </button>
+            <button class="size-option" onclick="selectSize(this,'custom',0)">
+              <span class="size-label"><span class="ar">مقاس خاص</span><span class="en" style="display:none">Custom</span></span>
+              <span class="size-sub"><span class="ar">تواصل معنا</span><span class="en" style="display:none">Contact us</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span class="ar">اللون الافتراضي</span><span class="en" style="display:none">Default Color</span></label>
+          <div class="color-options">
+            <div class="color-chip selected" style="background:#4DFFC3" title="Aqua" onclick="selectColor(this)"></div>
+            <div class="color-chip" style="background:#00CFFF" title="Blue" onclick="selectColor(this)"></div>
+            <div class="color-chip" style="background:#7B2FFF" title="Purple" onclick="selectColor(this)"></div>
+            <div class="color-chip" style="background:linear-gradient(135deg,#4DFFC3,#00CFFF,#7B2FFF,#FF2FBB)" title="Rainbow" onclick="selectColor(this)"></div>
+            <div class="color-chip" style="background:#FF2FBB" title="Pink" onclick="selectColor(this)"></div>
+            <div class="color-chip" style="background:#FFD700" title="Gold" onclick="selectColor(this)"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span class="ar">الكمية</span><span class="en" style="display:none">Quantity</span></label>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <span class="qty-val" id="qty-display">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><span class="ar">ملاحظات إضافية</span><span class="en" style="display:none">Additional Notes</span></label>
+          <textarea id="f-notes" placeholder="...أي طلبات خاصة"></textarea>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="order-summary">
+        <h3>
+          <span class="ar">ملخص الطلب</span>
+          <span class="en" style="display:none">Order Summary</span>
+        </h3>
+
+        <!-- Mini panel preview -->
+        <div class="panel-preview">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="200" fill="#050810"/>
+            <rect x="20" y="15" width="260" height="170" rx="10" fill="#0d1428" stroke="rgba(255,255,255,0.08)"/>
+            <defs>
+              <filter id="gp2"><feGaussianBlur stdDeviation="10"/></filter>
+              <linearGradient id="rg2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4DFFC3"><animate attributeName="stop-color" values="#4DFFC3;#00CFFF;#7B2FFF;#4DFFC3" dur="4s" repeatCount="indefinite"/></stop>
+                <stop offset="100%" stop-color="#7B2FFF"><animate attributeName="stop-color" values="#7B2FFF;#4DFFC3;#00CFFF;#7B2FFF" dur="4s" repeatCount="indefinite"/></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="150" cy="95" r="50" fill="#4DFFC3" opacity="0.1" filter="url(#gp2)"/>
+            <g>
+              <path d="M150,50 C175,50 195,68 195,95 C195,118 177,133 158,136 C170,128 180,113 180,95 C180,77 166,65 150,65" fill="none" stroke="url(#rg2)" stroke-width="2.5">
+                <animateTransform attributeName="transform" type="rotate" from="0 150 95" to="360 150 95" dur="10s" repeatCount="indefinite"/>
+              </path>
+              <path d="M150,140 C125,140 105,122 105,95 C105,72 123,57 142,54 C130,62 120,77 120,95 C120,113 134,125 150,125" fill="none" stroke="url(#rg2)" stroke-width="2.5">
+                <animateTransform attributeName="transform" type="rotate" from="0 150 95" to="-360 150 95" dur="10s" repeatCount="indefinite"/>
+              </path>
+            </g>
+            <circle cx="150" cy="75" r="6" fill="white" opacity="0.9"/>
+            <rect x="40" y="168" width="220" height="5" rx="2.5" fill="url(#rg2)" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <div class="summary-row">
+          <span class="label"><span class="ar">المنتج</span><span class="en" style="display:none">Product</span></span>
+          <span class="value"><span class="ar">لوحة Magic Water</span><span class="en" style="display:none">Magic Water Panel</span></span>
+        </div>
+        <div class="summary-row">
+          <span class="label"><span class="ar">المقاس</span><span class="en" style="display:none">Size</span></span>
+          <span class="value" id="sum-size">60×60 cm</span>
+        </div>
+        <div class="summary-row">
+          <span class="label"><span class="ar">الكمية</span><span class="en" style="display:none">Qty</span></span>
+          <span class="value" id="sum-qty">1</span>
+        </div>
+        <div class="summary-row">
+          <span class="label"><span class="ar">سعر القطعة</span><span class="en" style="display:none">Unit Price</span></span>
+          <span class="value" id="sum-unit">700 EGP</span>
+        </div>
+        <div class="summary-row">
+          <span class="label"><span class="ar">الشحن</span><span class="en" style="display:none">Shipping</span></span>
+          <span class="value" style="color:#4DFFC3"><span class="ar">مجاني 🎉</span><span class="en" style="display:none">Free 🎉</span></span>
+        </div>
+        <div class="summary-row total">
+          <span class="label"><span class="ar">الإجمالي</span><span class="en" style="display:none">Total</span></span>
+          <span class="value" id="sum-total">700 EGP</span>
+        </div>
+
+        <button class="submit-btn" onclick="submitOrder()">
+          <span class="ar">تأكيد الطلب</span>
+          <span class="en" style="display:none">Confirm Order</span>
+        </button>
+
+        <p style="text-align:center; font-size:0.8rem; color:var(--muted); margin-top:1rem;">
+          <span class="ar">الدفع عند الاستلام • ضمان سنة كاملة</span>
+          <span class="en" style="display:none">Cash on delivery • 1 Year warranty</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="ar">✅ تم استلام طلبك! سنتواصل معك قريباً</span>
+  <span class="en" style="display:none">✅ Order received! We'll contact you soon</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>Magic Water © 2025</div>
+  <div style="margin-top:0.5rem; font-size:0.8rem;">
+    <span class="ar">لوحات ديكور RGB تفاعلية • صُنعت بشغف في مصر</span>
+    <span class="en" style="display:none">Interactive RGB Décor Panels • Made with passion in Egypt</span>
+  </div>
+</footer>
+
+<script>
+  // ─── Language ───
+  let currentLang = 'ar';
+  function setLang(lang) {
+    currentLang = lang;
+    document.body.classList.toggle('en', lang === 'en');
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('.ar').forEach(el => el.style.display = lang === 'ar' ? '' : 'none');
+    document.querySelectorAll('.en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim() === (lang === 'ar' ? 'عربي' : 'EN')));
+  }
+
+  // ─── Pages ───
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === name);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      showPage(a.dataset.page);
+    });
+  });
+
+  // ─── Order logic ───
+  let price = 2199, qty = 1;
+
+  function selectSize(btn, size, p) {
+    document.querySelectorAll('.size-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    price = p;
+    document.getElementById('sum-size').textContent = size === 'custom' ? (currentLang === 'ar' ? 'مقاس خاص' : 'Custom') : size + '×' + size + ' cm';
+    document.getElementById('sum-unit').textContent = p ? p.toLocaleString() + ' EGP' : (currentLang === 'ar' ? 'تواصل معنا' : 'Contact us');
+    updateTotal();
+  }
+
+  function selectColor(chip) {
+    document.querySelectorAll('.color-chip').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+  }
+
+  function changeQty(delta) {
+    qty = Math.max(1, qty + delta);
+    document.getElementById('qty-display').textContent = qty;
+    document.getElementById('sum-qty').textContent = qty;
+    updateTotal();
+  }
+
+  function updateTotal() {
+    const total = price * qty;
+    document.getElementById('sum-total').textContent = total ? total.toLocaleString() + ' EGP' : (currentLang === 'ar' ? 'تواصل معنا' : 'Contact us');
+  }
+
+  function submitOrder() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    if (!name || !phone) {
+      alert(currentLang === 'ar' ? 'يرجى إدخال الاسم ورقم الهاتف على الأقل' : 'Please enter at least your name and phone number');
+      return;
+    }
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    // Reset
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-phone').value = '';
+    document.getElementById('f-email').value = '';
+    document.getElementById('f-addr').value = '';
+    document.getElementById('f-notes').value = '';
+  }
+
+  // Init
+  setLang('ar');
+</script>
+</body>
+</html>
